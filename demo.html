@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>売上推移グラフデモ - Excel Upload</title>
+    <link rel="stylesheet" href="./css/demo.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>売上推移グラフデモ</h1>
+            <p class="subtitle">Excelファイルをアップロードして売上推移を可視化</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📊</div>
+                    <h2>Excelファイルをアップロード</h2>
+                    <p>ドラッグ&ドロップまたはクリックしてファイルを選択</p>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                        ファイルを選択
+                    </button>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span id="fileName"></span>
+                    <button class="clear-btn" onclick="clearFile()">✕</button>
+                </div>
+            </section>
+
+            <section class="instructions">
+                <h3>📋 Excelファイルの形式</h3>
+                <p>以下の形式でデータを準備してください：</p>
+                <table class="sample-table">
+                    <thead>
+                        <tr>
+                            <th>月</th>
+                            <th>売上</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1月</td>
+                            <td>1000000</td>
+                        </tr>
+                        <tr>
+                            <td>2月</td>
+                            <td>1200000</td>
+                        </tr>
+                        <tr>
+                            <td>3月</td>
+                            <td>1500000</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note">※ 1行目はヘッダー、2行目以降がデータとして読み込まれます</p>
+            </section>
+
+            <section class="chart-section" id="chartSection" style="display: none;">
+                <h2>売上推移グラフ</h2>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="stats" id="stats"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <a href="index.html" class="back-link">← ポートフォリオに戻る</a>
+        </footer>
+    </div>
+
+    <script src="./js/demo.js"></script>
+</body>
+</html>
